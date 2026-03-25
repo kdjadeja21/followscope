@@ -1,24 +1,17 @@
 "use client";
 
 import Link from "next/link";
-import { GitBranch } from "lucide-react";
+import { usePathname } from "next/navigation";
 
 import { scrollToSection } from "@/lib/scroll-to-section";
 
-const routeLinks = [
-  { href: "/", label: "App" },
-  { href: "/how-to-use", label: "Export guide" },
-] as const;
-
-const sectionLinks = [
-  { sectionId: "features", label: "Features" },
-  { sectionId: "faq", label: "FAQ" },
-] as const;
-
 export function LandingFooter() {
+  const pathname = usePathname();
+  const isLandingPage = pathname === "/landing-page";
+
   return (
-    <footer className="border-t border-border/80 bg-muted/25 px-4 py-12 sm:py-14">
-      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-8 sm:flex-row sm:items-start">
+    <footer className="border-t border-border/80 bg-muted/25 px-4 py-8 sm:py-10">
+      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-6 sm:flex-row sm:items-start">
         <div className="text-center sm:text-left">
           <p className="text-lg font-semibold tracking-tight">
             Follow<span className="text-primary">Scope</span>
@@ -33,25 +26,55 @@ export function LandingFooter() {
           className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm"
           aria-label="Footer"
         >
-          {routeLinks.map((link) => (
+          {/* Landing page link - show on all pages except landing */}
+          {!isLandingPage && (
             <Link
-              key={link.href}
-              href={link.href}
+              href="/landing-page"
               className="text-muted-foreground transition-colors hover:text-foreground"
             >
-              {link.label}
+              Landing
             </Link>
-          ))}
-          {sectionLinks.map((link) => (
-            <button
-              key={link.sectionId}
-              type="button"
+          )}
+
+          {/* App link - hide only on app home page */}
+          {pathname !== "/" && (
+            <Link
+              href="/"
               className="text-muted-foreground transition-colors hover:text-foreground"
-              onClick={() => scrollToSection(link.sectionId)}
             >
-              {link.label}
-            </button>
-          ))}
+              App
+            </Link>
+          )}
+
+          {/* Export guide link - hide only on how-to-use page */}
+          {pathname !== "/how-to-use" && (
+            <Link
+              href="/how-to-use"
+              className="text-muted-foreground transition-colors hover:text-foreground"
+            >
+              Export guide
+            </Link>
+          )}
+
+          {/* Features and FAQ - only on landing page */}
+          {isLandingPage && (
+            <>
+              <button
+                type="button"
+                className="text-muted-foreground transition-colors hover:text-foreground"
+                onClick={() => scrollToSection("features")}
+              >
+                Features
+              </button>
+              <button
+                type="button"
+                className="text-muted-foreground transition-colors hover:text-foreground"
+                onClick={() => scrollToSection("faq")}
+              >
+                FAQ
+              </button>
+            </>
+          )}
         </nav>
       </div>
 

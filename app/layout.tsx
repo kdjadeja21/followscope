@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 
 import { ThemeProvider } from "@/components/theme-provider";
+import { LandingFooter } from "@/components/landing/footer";
+import { Analytics } from "@vercel/analytics/next"
 
 import "./globals.css";
 
@@ -28,7 +30,13 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col font-sans">
-        <ThemeProvider>{children}</ThemeProvider>
+        <Analytics />
+        <ThemeProvider>
+          <div className="flex flex-col min-h-full">
+            {children}
+            <LandingFooter />
+          </div>
+        </ThemeProvider>
       </body>
     </html>
   );

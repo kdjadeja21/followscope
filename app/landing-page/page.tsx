@@ -29,7 +29,6 @@ export default function LandingPage() {
         <LandingFaq />
         <LandingCtaSection />
       </main>
-      <LandingFooter />
     </div>
   );
 }
